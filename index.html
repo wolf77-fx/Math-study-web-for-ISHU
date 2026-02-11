@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Ray & Martin Solutions - Class 11</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-left">
+            <div class="menu-icon" onclick="toggleSidebar()">
+                <span class="material-icons">menu</span>
+            </div>
+            <div class="logo">Class 11 Math</div>
+        </div>
+        <div id="nav-title" class="nav-title">Home</div>
+    </nav>
+
+    <div id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <h3>Faltu Chele</h3>
+            <span class="material-icons close-btn" onclick="toggleSidebar()">close</span>
+        </div>
+        <div class="sidebar-content">
+            <div class="menu-item" onclick="showModal('info')"><span class="material-icons">info</span> Info</div>
+            <div class="menu-item" onclick="showModal('about')"><span class="material-icons">help</span> About</div>
+            <div class="menu-item" onclick="showModal('creator')"><span class="material-icons">person</span> Creator</div>
+            <div class="menu-item highlight" onclick="window.open('https://t.me/Phantom777777', '_blank')">
+                <span class="material-icons">send</span> Contact (Telegram)
+            </div>
+        </div>
+    </div>
+    <div id="overlay" onclick="toggleSidebar()"></div>
+
+    <main id="app-root">
+        <div id="view-home" class="page-view">
+            <div class="container">
+                <h2 class="section-title">Sem 2 Chapters</h2>
+                <div id="chapter-list">
+                    </div>
+            </div>
+        </div>
+
+        <div id="view-chapter" class="page-view hidden">
+            <div class="container">
+                
+                <div class="media-card">
+                    <div class="preview-box pdf-preview">
+                        <span class="material-icons pdf-icon">picture_as_pdf</span>
+                        <p>Solution PDF</p>
+                    </div>
+                    <div class="media-info">
+                        <h3>Written Solution</h3>
+                        <p>Step-by-step breakdown</p>
+                        <button class="action-btn blue-btn" id="btn-open-pdf">
+                            <span class="material-icons">visibility</span> View Solution
+                        </button>
+                    </div>
+                </div>
+
+                <hr class="divider">
+
+                <div class="media-card">
+                    <div class="preview-box video-preview">
+                        <span class="material-icons play-icon">play_circle_outline</span>
+                        <p>Video Explanation</p>
+                    </div>
+                    <div class="media-info">
+                        <h3>Video Class</h3>
+                        <p>Detailed explanation</p>
+                        <button class="action-btn red-btn" id="btn-open-video">
+                            <span class="material-icons">play_arrow</span> Play Video
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div id="view-player" class="page-view hidden">
+            <div class="player-container" id="player-wrapper">
+                <div class="player-controls top-controls">
+                    <button onclick="window.history.back()" class="control-icon"><span class="material-icons">arrow_back</span></button>
+                    <span id="player-title">Now Playing</span>
+                    <button onclick="toggleLandscape()" class="control-icon"><span class="material-icons">screen_rotation</span></button>
+                </div>
+                
+                <iframe id="main-frame" src="" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+                
+                <div class="player-controls bottom-controls">
+                    <button class="nav-pill" id="prev-chap-btn">Previous</button>
+                    <button class="nav-pill" id="next-chap-btn">Next</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="info-modal" class="modal hidden">
+        <div class="modal-content">
+            <h3 id="modal-title">Title</h3>
+            <p id="modal-body">Content...</p>
+            <button onclick="closeModal()" class="close-modal-btn">Close</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
